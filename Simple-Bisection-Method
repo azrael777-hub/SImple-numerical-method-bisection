@@ -1,0 +1,41 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double f(double x) {
+    return x*x*x - x - 2;
+}
+
+int main() {
+    double a = 1, b = 2;
+    double c;
+    double toleransi = 0.0001;
+    int iterasi = 0;
+
+    if (f(a) * f(b) >= 0) {
+        cout << "Interval tidak valid!" << endl;
+        return 0;
+    }
+
+    cout << "Iterasi\tNilai Tengah (c)" << endl;
+
+    while ((b - a) >= toleransi) {
+        c = (a + b) / 2;
+        iterasi++;
+
+        cout << iterasi << "\t" << c << endl;
+
+        if (f(c) == 0.0)
+            break;
+
+        else if (f(a) * f(c) < 0)
+            b = c;
+
+        else
+            a = c;
+    }
+
+    cout << "\nAkar pendekatan = " << c << endl;
+
+    return 0;
+}
